@@ -42,6 +42,7 @@
 package sifive.blocks.devices.i2c
 
 import chisel3._
+import chisel3.experimental.Analog
 import chisel3.util._
 import org.chipsalliance.cde.config.{Field, Parameters}
 import freechips.rocketchip.diplomacy._
@@ -69,6 +70,11 @@ class I2CPin extends Bundle {
 class I2CPort extends Bundle {
   val scl = new I2CPin
   val sda = new I2CPin
+}
+
+class I2CPinsIO extends Bundle {
+  val scl = Analog(1.W)
+  val sda = Analog(1.W)
 }
 
 abstract class I2C(busWidthBytes: Int, params: I2CParams)(implicit p: Parameters)
